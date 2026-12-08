@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-130100-3493-SchmidtTuraProblem82FourLevels",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For the positive signature $x=(t_1,s_1,t_2,s_2,t_3,s_3,t_4,s_4)$, let $G_x$ be the connected threshold graph with creation sequence $0^{t_1}1^{s_1}0^{t_2}1^{s_2}0^{t_3}1^{s_3}0^{t_4}1^{s_4}$. Write $D(G_x)$ for its real shortest-path distance matrix and $i_+(D(G_x))$ for the number of strictly positive eigenvalues counted with multiplicity.\n\nDetermine the complete list $M$ of coordinatewise-minimal positive signatures with $i_+(D(G_x))\\ge 2$, including its cardinality. Prove that, for every positive four-level signature $x$, the condition $i_+(D(G_x))\\ge 2$ holds if and only if some $r\\in M$ satisfies $r_i\\le x_i$ for all eight coordinates.",
+          "title": "Schmidt–Tura Problem 8.2 on minimal signatures of four-level threshold graphs",
+          "value": "The minimal signatures give a finite coordinatewise test for the second-largest distance eigenvalue to be strictly positive, over all connected four-level threshold graphs."
+        },
+        "zh": {
+          "statement": "给定正整数签名 $x=(t_1,s_1,t_2,s_2,t_3,s_3,t_4,s_4)$，令 $G_x$ 为创建序列是 $0^{t_1}1^{s_1}0^{t_2}1^{s_2}0^{t_3}1^{s_3}0^{t_4}1^{s_4}$ 的连通阈值图。记 $D(G_x)$ 为其以最短路距离为元素的实矩阵，$i_+(D(G_x))$ 为按重数计的严格正特征值个数。\n\n完整列出使 $i_+(D(G_x))\\ge 2$ 的所有逐坐标极小正签名，记为 $M$，并确定其基数。证明对任意四层正签名 $x$，有 $i_+(D(G_x))\\ge 2$ 当且仅当存在 $r\\in M$，使得八个坐标均满足 $r_i\\le x_i$。",
+          "title": "Schmidt–Tura 问题 8.2 的四层情形：阈值图的逐坐标极小签名",
+          "value": "这些极小签名给出有限的逐坐标判据，可判定任意四层连通阈值图的第二大距离特征值是否严格为正。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dionatan R. Schmidt",
+          "Fernando C. Tura"
+        ],
+        "locator": "arXiv:2612.02794v1, §8, Problem 8.2, printed and PDF p. 19, h = 4 case. See (1.1) and §2.2 for the graph and its distances.",
+        "path": "README.md",
+        "prior_credit": "Dionatan R. Schmidt and Fernando C. Tura posed Problem 8.2. Their four-level search with entries at most 5 was inconclusive. The TrureTuring contributors establish the complete 76-row four-level classification and its upward-closure equivalence in the cited fixed Lean declaration, using a checked 46-box cover of the complement.",
+        "revision": "60337551834795b8c8ada3ba7cadd39f8ad6b44c",
+        "sha256": "8dca638e0f4d6bc13b90ec927e27be03fd6fdccb28cf8e99ad7e8171ebf0a995"
+      },
+      "state": "preparing",
+      "target_digest": "865ef0d52c4d3210f5535af87f3c2fdde62068ae84d412ac724ab12adc05ac96"
+    }
+  }
 }
