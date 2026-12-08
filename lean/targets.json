@@ -24,6 +24,30 @@
           "value": "这些极小签名给出有限的逐坐标判据，可判定任意四层连通阈值图的第二大距离特征值是否严格为正。"
         }
       },
+      "review": {
+        "boundary_cases": "Unit sizes in all eight creation runs are allowed. A zero run size is excluded by the positive domain. Eigenvalues equal to zero do not enter the positive count. There is no upper bound on a run size.",
+        "correspondence": {
+          "conclusion": "The 76 distinct literal rows are exactly the coordinatewise minimal qualifying signatures. A positive signature qualifies precisely when it dominates a row.",
+          "correspondence": "The sigma type and odd-parity adjacency implement (1.1). SimpleGraph.dist and the Hermitian eigenvalue family implement the paper's real distance matrix and positive inertia. Pointwise order implements both minimality and domination.",
+          "definitions": "The positive signature records four alternating isolated and dominating runs. The symmetric real distance matrix has shortest-path lengths as entries and i_+ counts the strictly positive eigenvalues with multiplicity.",
+          "hypotheses": "Exactly four levels, eight positive integer run sizes, and the connected threshold graph fixed by those sizes in creation order.",
+          "reviewer": "site-review-QpT85jRQ1MH4YXqIFJNJUUTNmh03_Tf4K_ys7HYmk8c",
+          "scope": "The eight coordinates are the four-level case of Problem 8.2. Its two-level case is treated by Conjecture 8.3. Its three-level case has six coordinates. Problem 8.4 bounds the positive index in terms of graph order.",
+          "source_statement": "Dionatan R. Schmidt and Fernando C. Tura, The inertia of the distance matrix of threshold graphs, arXiv:2612.02794v1, 1 December 2026, §8, Problem 8.2, printed and PDF page 19, h = 4."
+        },
+        "dependencies": "Equation (1.1) and §2.2 give the creation order and shortest-path distance. Mathlib SimpleGraph.dist, Matrix.IsHermitian.eigenvalues, and Minimal provide the distance, indexed real spectrum, and order predicate. Lemmas 2.2 and 7.1 give the source's upward closure.",
+        "domains": "The domain is the positive part of Fin 8 → ℕ. Vertex indices are the disjoint union of the eight finite runs. The eigenvalues are real and are indexed with multiplicity.",
+        "evidence": {
+          "audit_sha256": "8829d71f1371f3a1da26f1c91eb1b2a426bfccd7e04415771c681b07fc10f1a7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "640b17007ba3c5a172fd320bfc915ddf18f5fa1def3b15d9f2d7a80fcabae397"
+        },
+        "nonvacuity": "The signature (1,1,1,1,1,1,1,1) gives the antiregular graph A8 with one positive distance eigenvalue by Theorem 1.2(a). Theorem 1.2(c) gives five positive distance eigenvalues for (4,4,4,4,4,4,4,4), so the qualifying locus is nonempty and proper.",
+        "preparer": "site-publication-60337551834795b8c8ada3ba7cadd39f8ad6b44c",
+        "reviewer": "site-review-QpT85jRQ1MH4YXqIFJNJUUTNmh03_Tf4K_ys7HYmk8c",
+        "source_sha256": "8dca638e0f4d6bc13b90ec927e27be03fd6fdccb28cf8e99ad7e8171ebf0a995",
+        "target_digest": "865ef0d52c4d3210f5535af87f3c2fdde62068ae84d412ac724ab12adc05ac96"
+      },
       "source": {
         "authors": [
           "Dionatan R. Schmidt",
@@ -35,7 +59,7 @@
         "revision": "60337551834795b8c8ada3ba7cadd39f8ad6b44c",
         "sha256": "8dca638e0f4d6bc13b90ec927e27be03fd6fdccb28cf8e99ad7e8171ebf0a995"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "865ef0d52c4d3210f5535af87f3c2fdde62068ae84d412ac724ab12adc05ac96"
     }
   }
