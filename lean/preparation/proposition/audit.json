@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Unit sizes in all eight creation runs are allowed. A zero run size is excluded by the positive domain. Eigenvalues equal to zero do not enter the positive count. There is no upper bound on a run size.",
+      "clause": "creation-runs",
+      "conclusion": "Each such tuple gives the connected graph of (1.1), since every vertex in the final run is universal.",
+      "definitions": "The sigma vertex type gives each run its size. Zero-based odd run indices are the one-runs. Adjacency depends on the later run, including within a common run.",
+      "dependencies": "Equation (1.1) and §2.2 give the creation order and shortest-path distance. Mathlib SimpleGraph.dist, Matrix.IsHermitian.eigenvalues, and Minimal provide the distance, indexed real spectrum, and order predicate. Lemmas 2.2 and 7.1 give the source's upward closure.",
+      "hypotheses": "All eight run sizes are positive by the qualifying predicate and the explicit hypothesis of the upward-closure equivalence.",
+      "nonvacuity": "The signature (1,1,1,1,1,1,1,1) gives the antiregular graph A8 with one positive distance eigenvalue by Theorem 1.2(a). Theorem 1.2(c) gives five positive distance eigenvalues for (4,4,4,4,4,4,4,4), so the qualifying locus is nonempty and proper.",
+      "quantifiers": "The signature varies over all positive eight-tuples and adjacency is specified for every pair of vertices.",
+      "scope_and_credit": "The eight coordinates are the four-level case of Problem 8.2. Its two-level case is treated by Conjecture 8.3. Its three-level case has six coordinates. Problem 8.4 bounds the positive index in terms of graph order. Schmidt and Tura posed Problem 8.2, proved the monotonicity used on page 19 in Lemmas 2.2 and 7.1, and reported an inconclusive four-level search through 5. TrureTuring later formalized the 76-signature classification in ThresholdDistance.SignatureCertificate.problem82_four_levels at 6a8f937d37846efcc7c664305f7b5038f5239c57. Git attributes the introducing commit 5ae59669280c7b12419a8097afd43278d70076a0 to ElonSG.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal is zero. Distances between distinct vertices are one on edges and two otherwise. Eigenvalues equal to zero do not contribute to the count.",
+      "clause": "distance-and-inertia",
+      "conclusion": "The count is i_+(D(G_x)) in the paper's sense and counts repeated strictly positive eigenvalues by their indices.",
+      "definitions": "The matrix is the real coercion of natural shortest-path distance. Distance symmetry supplies the Hermitian witness used to compute the real eigenvalues.",
+      "dependencies": "Equation (1.1) and §2.2 give the creation order and shortest-path distance. Mathlib SimpleGraph.dist, Matrix.IsHermitian.eigenvalues, and Minimal provide the distance, indexed real spectrum, and order predicate. Lemmas 2.2 and 7.1 give the source's upward closure.",
+      "hypotheses": "The nonempty last run guarantees finite distances. The qualifying threshold requires at least two strictly positive eigenvalues.",
+      "nonvacuity": "The signature (1,1,1,1,1,1,1,1) gives the antiregular graph A8 with one positive distance eigenvalue by Theorem 1.2(a). Theorem 1.2(c) gives five positive distance eigenvalues for (4,4,4,4,4,4,4,4), so the qualifying locus is nonempty and proper.",
+      "quantifiers": "The matrix is indexed by all ordered pairs of vertices, and the filter ranges over every eigenvalue index of its Hermitian spectrum.",
+      "scope_and_credit": "The eight coordinates are the four-level case of Problem 8.2. Its two-level case is treated by Conjecture 8.3. Its three-level case has six coordinates. Problem 8.4 bounds the positive index in terms of graph order. Schmidt and Tura posed Problem 8.2, proved the monotonicity used on page 19 in Lemmas 2.2 and 7.1, and reported an inconclusive four-level search through 5. TrureTuring later formalized the 76-signature classification in ThresholdDistance.SignatureCertificate.problem82_four_levels at 6a8f937d37846efcc7c664305f7b5038f5239c57. Git attributes the introducing commit 5ae59669280c7b12419a8097afd43278d70076a0 to ElonSG.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unit sizes in all eight creation runs are allowed. A zero run size is excluded by the positive domain. Eigenvalues equal to zero do not enter the positive count. There is no upper bound on a run size.",
+      "clause": "positive-domain",
+      "conclusion": "The qualifying predicate expresses membership in the same locus of positive signatures as Problem 8.2.",
+      "definitions": "Fin 8 fixes four pairs in the order of (1.1), with the natural order lifted pointwise to signatures.",
+      "dependencies": "Equation (1.1) and §2.2 give the creation order and shortest-path distance. Mathlib SimpleGraph.dist, Matrix.IsHermitian.eigenvalues, and Minimal provide the distance, indexed real spectrum, and order predicate. Lemmas 2.2 and 7.1 give the source's upward closure.",
+      "hypotheses": "Every run has at least one vertex, including the first and last runs. Coordinates have no upper bound.",
+      "nonvacuity": "The signature (1,1,1,1,1,1,1,1) gives the antiregular graph A8 with one positive distance eigenvalue by Theorem 1.2(a). Theorem 1.2(c) gives five positive distance eigenvalues for (4,4,4,4,4,4,4,4), so the qualifying locus is nonempty and proper.",
+      "quantifiers": "The positivity requirement ranges independently over all eight natural-valued coordinates.",
+      "scope_and_credit": "The eight coordinates are the four-level case of Problem 8.2. Its two-level case is treated by Conjecture 8.3. Its three-level case has six coordinates. Problem 8.4 bounds the positive index in terms of graph order. Schmidt and Tura posed Problem 8.2, proved the monotonicity used on page 19 in Lemmas 2.2 and 7.1, and reported an inconclusive four-level search through 5. TrureTuring later formalized the 76-signature classification in ThresholdDistance.SignatureCertificate.problem82_four_levels at 6a8f937d37846efcc7c664305f7b5038f5239c57. Git attributes the introducing commit 5ae59669280c7b12419a8097afd43278d70076a0 to ElonSG.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unit sizes in all eight creation runs are allowed. A zero run size is excluded by the positive domain. Eigenvalues equal to zero do not enter the positive count. There is no upper bound on a run size.",
+      "clause": "minimal-signatures",
+      "conclusion": "Membership in the concrete list is equivalent to pointwise minimality in the qualifying locus.",
+      "definitions": "Minimal in the pointwise partial order requires qualification and that a qualifying predecessor cannot be strictly smaller. Antisymmetry gives the equality in the manuscript.",
+      "dependencies": "Equation (1.1) and §2.2 give the creation order and shortest-path distance. Mathlib SimpleGraph.dist, Matrix.IsHermitian.eigenvalues, and Minimal provide the distance, indexed real spectrum, and order predicate. Lemmas 2.2 and 7.1 give the source's upward closure.",
+      "hypotheses": "The positivity and spectral threshold apply to x and every qualifying predecessor y.",
+      "nonvacuity": "The signature (1,1,1,1,1,1,1,1) gives the antiregular graph A8 with one positive distance eigenvalue by Theorem 1.2(a). Theorem 1.2(c) gives five positive distance eigenvalues for (4,4,4,4,4,4,4,4), so the qualifying locus is nonempty and proper.",
+      "quantifiers": "Both directions hold for every eight-coordinate natural signature, with every qualifying predecessor tested in the minimality predicate.",
+      "scope_and_credit": "The eight coordinates are the four-level case of Problem 8.2. Its two-level case is treated by Conjecture 8.3. Its three-level case has six coordinates. Problem 8.4 bounds the positive index in terms of graph order. Schmidt and Tura posed Problem 8.2, proved the monotonicity used on page 19 in Lemmas 2.2 and 7.1, and reported an inconclusive four-level search through 5. TrureTuring later formalized the 76-signature classification in ThresholdDistance.SignatureCertificate.problem82_four_levels at 6a8f937d37846efcc7c664305f7b5038f5239c57. Git attributes the introducing commit 5ae59669280c7b12419a8097afd43278d70076a0 to ElonSG.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unit sizes in all eight creation runs are allowed. A zero run size is excluded by the positive domain. Eigenvalues equal to zero do not enter the positive count. There is no upper bound on a run size.",
+      "clause": "explicit-list-and-count",
+      "conclusion": "The length 76, distinct rows and full membership biconditional determine the requested minimal signatures and their cardinality.",
+      "definitions": "The list consists of literal eight-entry rows, converted into functions on Fin 8 by position. The rows are all distinct.",
+      "dependencies": "Equation (1.1) and §2.2 give the creation order and shortest-path distance. Mathlib SimpleGraph.dist, Matrix.IsHermitian.eigenvalues, and Minimal provide the distance, indexed real spectrum, and order predicate. Lemmas 2.2 and 7.1 give the source's upward closure.",
+      "hypotheses": "All rows have eight positive entries and satisfy the same graph and inertia conditions as the source.",
+      "nonvacuity": "The signature (1,1,1,1,1,1,1,1) gives the antiregular graph A8 with one positive distance eigenvalue by Theorem 1.2(a). Theorem 1.2(c) gives five positive distance eigenvalues for (4,4,4,4,4,4,4,4), so the qualifying locus is nonempty and proper.",
+      "quantifiers": "The cardinality refers to the entire finite list of minimal signatures, as characterized by the next conjunct for every signature.",
+      "scope_and_credit": "The eight coordinates are the four-level case of Problem 8.2. Its two-level case is treated by Conjecture 8.3. Its three-level case has six coordinates. Problem 8.4 bounds the positive index in terms of graph order. Schmidt and Tura posed Problem 8.2, proved the monotonicity used on page 19 in Lemmas 2.2 and 7.1, and reported an inconclusive four-level search through 5. TrureTuring later formalized the 76-signature classification in ThresholdDistance.SignatureCertificate.problem82_four_levels at 6a8f937d37846efcc7c664305f7b5038f5239c57. Git attributes the introducing commit 5ae59669280c7b12419a8097afd43278d70076a0 to ElonSG.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unit sizes in all eight creation runs are allowed. A zero run size is excluded by the positive domain. Eigenvalues equal to zero do not enter the positive count. There is no upper bound on a run size.",
+      "clause": "upward-closure",
+      "conclusion": "The biconditional gives the entrywise test for every positive signature, as anticipated by the discussion before Problem 8.2.",
+      "definitions": "The pointwise order implements simultaneous coordinatewise comparison. The witness is a member of the same fixed list as in the minimality conjunct.",
+      "dependencies": "Equation (1.1) and §2.2 give the creation order and shortest-path distance. Mathlib SimpleGraph.dist, Matrix.IsHermitian.eigenvalues, and Minimal provide the distance, indexed real spectrum, and order predicate. Lemmas 2.2 and 7.1 give the source's upward closure.",
+      "hypotheses": "The graph has exactly four levels with positive run lengths, and the order applies to arbitrary magnitudes.",
+      "nonvacuity": "The signature (1,1,1,1,1,1,1,1) gives the antiregular graph A8 with one positive distance eigenvalue by Theorem 1.2(a). Theorem 1.2(c) gives five positive distance eigenvalues for (4,4,4,4,4,4,4,4), so the qualifying locus is nonempty and proper.",
+      "quantifiers": "For every positive eight-coordinate signature, qualification is equivalent to existence of a listed row dominated in all eight coordinates.",
+      "scope_and_credit": "The eight coordinates are the four-level case of Problem 8.2. Its two-level case is treated by Conjecture 8.3. Its three-level case has six coordinates. Problem 8.4 bounds the positive index in terms of graph order. Schmidt and Tura posed Problem 8.2, proved the monotonicity used on page 19 in Lemmas 2.2 and 7.1, and reported an inconclusive four-level search through 5. TrureTuring later formalized the 76-signature classification in ThresholdDistance.SignatureCertificate.problem82_four_levels at 6a8f937d37846efcc7c664305f7b5038f5239c57. Git attributes the introducing commit 5ae59669280c7b12419a8097afd43278d70076a0 to ElonSG.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "640b17007ba3c5a172fd320bfc915ddf18f5fa1def3b15d9f2d7a80fcabae397",
+  "repository": "lean4human/L4H-20261208-130100-3493-SchmidtTuraProblem82FourLevels",
+  "reviewer_operation": "site-review-QpT85jRQ1MH4YXqIFJNJUUTNmh03_Tf4K_ys7HYmk8c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Dionatan R. Schmidt and Fernando C. Tura, The inertia of the distance matrix of threshold graphs, arXiv:2612.02794v1, 1 December 2026, §8, Problem 8.2, printed and PDF page 19, h = 4. Equation (1.1) fixes the eight positive run sizes, and §2.2 and the introduction fix distance and strictly positive inertia with multiplicity. The text immediately before Problem 8.2 already derives the unrestricted upward-closure characterization from interlacing and Dickson's lemma. The discussion after Conjecture 8.3 identifies the four-level search through 5 as inconclusive. The bilingual publication and original manuscript ask for exactly this subproblem. The registered Target.lean fixes a concrete list, establishes its size, identifies all and only the minimal qualifying signatures, and states the dominance criterion on the full positive domain.",
+  "source_digest": "8dca638e0f4d6bc13b90ec927e27be03fd6fdccb28cf8e99ad7e8171ebf0a995",
+  "target_id": "proposition"
+}
