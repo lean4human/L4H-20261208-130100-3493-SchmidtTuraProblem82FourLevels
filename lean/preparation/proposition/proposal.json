@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "let $G_x$ be the connected threshold graph with creation sequence $0^{t_1}1^{s_1}0^{t_2}1^{s_2}0^{t_3}1^{s_3}0^{t_4}1^{s_4}$.",
+      "id": "creation-runs",
+      "lean_fragment": "Adj u v := u ≠ v ∧ (max u.1 v.1).val % 2 = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $D(G_x)$ for its real shortest-path distance matrix and $i_+(D(G_x))$ for the number of strictly positive eigenvalues counted with multiplicity.",
+      "id": "distance-and-inertia",
+      "lean_fragment": "fun u v => (signatureGraph x).dist u v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All run sizes $t_i,s_i$ are positive integers.",
+      "id": "positive-domain",
+      "lean_fragment": "(∀ i, 0 < x i) ∧ 2 ≤ positiveCount x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A qualifying signature $x$ is minimal if every qualifying $y$ with $y_i\\le x_i$ in all eight coordinates equals $x$.",
+      "id": "minimal-signatures",
+      "lean_fragment": "Minimal SchmidtTuraFourLevels.Qualifies x ↔ x ∈ SchmidtTuraFourLevels.minima",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine the complete list $M$ of coordinatewise-minimal positive signatures with $i_+(D(G_x))\\ge 2$, including its cardinality.",
+      "id": "explicit-list-and-count",
+      "lean_fragment": "SchmidtTuraFourLevels.minima.length = 76",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that, for every positive four-level signature $x$, the condition $i_+(D(G_x))\\ge 2$ holds if and only if some $r\\in M$ satisfies $r_i\\le x_i$ for all eight coordinates.",
+      "id": "upward-closure",
+      "lean_fragment": "∃ row ∈ SchmidtTuraFourLevels.minima, row ≤ x",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-60337551834795b8c8ada3ba7cadd39f8ad6b44c",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target identifies the 76 minimal signatures and characterizes every qualifying four-level threshold graph by coordinatewise domination of a list member.",
+      "credit": "Schmidt and Tura posed Problem 8.2, proved the monotonicity used on page 19 in Lemmas 2.2 and 7.1, and reported an inconclusive four-level search through 5. TrureTuring later formalized the 76-signature classification in ThresholdDistance.SignatureCertificate.problem82_four_levels at 6a8f937d37846efcc7c664305f7b5038f5239c57. Git attributes the introducing commit 5ae59669280c7b12419a8097afd43278d70076a0 to ElonSG.",
+      "motivation": "Monotonicity makes the set of signatures with at least two positive distance eigenvalues an upward-closed set. The paper's bounded search left its minimal four-level signatures undetermined.",
+      "statement": "For the positive signature $x=(t_1,s_1,t_2,s_2,t_3,s_3,t_4,s_4)$, let $G_x$ be the connected threshold graph with creation sequence $0^{t_1}1^{s_1}0^{t_2}1^{s_2}0^{t_3}1^{s_3}0^{t_4}1^{s_4}$. Write $D(G_x)$ for its real shortest-path distance matrix and $i_+(D(G_x))$ for the number of strictly positive eigenvalues counted with multiplicity.\n\nDetermine the complete list $M$ of coordinatewise-minimal positive signatures with $i_+(D(G_x))\\ge 2$, including its cardinality. Prove that, for every positive four-level signature $x$, the condition $i_+(D(G_x))\\ge 2$ holds if and only if some $r\\in M$ satisfies $r_i\\le x_i$ for all eight coordinates.",
+      "title": "Schmidt–Tura Problem 8.2 on minimal signatures of four-level threshold graphs"
+    },
+    "zh": {
+      "contribution": "冻结目标刻画了全部 76 个逐坐标极小签名，并证明任意四层正签名满足谱条件当且仅当它逐坐标支配某个表中签名。",
+      "credit": "Dionatan R. Schmidt 与 Fernando C. Tura 提出问题 8.2，并用引理 2.2 和 7.1 建立所需的单调性。四层完整分类由 TrureTuring 的固定声明 ThresholdDistance.SignatureCertificate.problem82_four_levels 给出。Git 将引入该证明的提交 5ae59669280c7b12419a8097afd43278d70076a0 归于 ElonSG。",
+      "motivation": "距离矩阵正特征值个数的单调性使满足谱条件的签名向上封闭。论文在四层情形中将各坐标搜索至 5，仍未确定全部极小签名。",
+      "statement": "给定正整数签名 $x=(t_1,s_1,t_2,s_2,t_3,s_3,t_4,s_4)$，令 $G_x$ 为创建序列是 $0^{t_1}1^{s_1}0^{t_2}1^{s_2}0^{t_3}1^{s_3}0^{t_4}1^{s_4}$ 的连通阈值图。记 $D(G_x)$ 为其以最短路距离为元素的实矩阵，$i_+(D(G_x))$ 为按重数计的严格正特征值个数。\n\n完整列出使 $i_+(D(G_x))\\ge 2$ 的所有逐坐标极小正签名，记为 $M$，并确定其基数。证明对任意四层正签名 $x$，有 $i_+(D(G_x))\\ge 2$ 当且仅当存在 $r\\in M$，使得八个坐标均满足 $r_i\\le x_i$。",
+      "title": "Schmidt–Tura 问题 8.2 的四层情形：阈值图的逐坐标极小签名"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-130100-3493-SchmidtTuraProblem82FourLevels",
+  "review_scope": {
+    "boundary_cases": "Unit sizes in all eight creation runs are allowed. A zero run size is excluded by the positive domain. Eigenvalues equal to zero do not enter the positive count. There is no upper bound on a run size.",
+    "correspondence": {
+      "conclusion": "The 76 distinct literal rows are exactly the coordinatewise minimal qualifying signatures. A positive signature qualifies precisely when it dominates a row.",
+      "correspondence": "The sigma type and odd-parity adjacency implement (1.1). SimpleGraph.dist and the Hermitian eigenvalue family implement the paper's real distance matrix and positive inertia. Pointwise order implements both minimality and domination.",
+      "definitions": "The positive signature records four alternating isolated and dominating runs. The symmetric real distance matrix has shortest-path lengths as entries and i_+ counts the strictly positive eigenvalues with multiplicity.",
+      "hypotheses": "Exactly four levels, eight positive integer run sizes, and the connected threshold graph fixed by those sizes in creation order.",
+      "reviewer": "site-review-QpT85jRQ1MH4YXqIFJNJUUTNmh03_Tf4K_ys7HYmk8c",
+      "scope": "The eight coordinates are the four-level case of Problem 8.2. Its two-level case is treated by Conjecture 8.3. Its three-level case has six coordinates. Problem 8.4 bounds the positive index in terms of graph order.",
+      "source_statement": "Dionatan R. Schmidt and Fernando C. Tura, The inertia of the distance matrix of threshold graphs, arXiv:2612.02794v1, 1 December 2026, §8, Problem 8.2, printed and PDF page 19, h = 4."
+    },
+    "dependencies": "Equation (1.1) and §2.2 give the creation order and shortest-path distance. Mathlib SimpleGraph.dist, Matrix.IsHermitian.eigenvalues, and Minimal provide the distance, indexed real spectrum, and order predicate. Lemmas 2.2 and 7.1 give the source's upward closure.",
+    "domains": "The domain is the positive part of Fin 8 → ℕ. Vertex indices are the disjoint union of the eight finite runs. The eigenvalues are real and are indexed with multiplicity.",
+    "nonvacuity": "The signature (1,1,1,1,1,1,1,1) gives the antiregular graph A8 with one positive distance eigenvalue by Theorem 1.2(a). Theorem 1.2(c) gives five positive distance eigenvalues for (4,4,4,4,4,4,4,4), so the qualifying locus is nonempty and proper.",
+    "preparer": "site-publication-60337551834795b8c8ada3ba7cadd39f8ad6b44c",
+    "reviewer": "site-review-QpT85jRQ1MH4YXqIFJNJUUTNmh03_Tf4K_ys7HYmk8c",
+    "source_sha256": "8dca638e0f4d6bc13b90ec927e27be03fd6fdccb28cf8e99ad7e8171ebf0a995",
+    "target_digest": "865ef0d52c4d3210f5535af87f3c2fdde62068ae84d412ac724ab12adc05ac96"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dionatan R. Schmidt",
+      "Fernando C. Tura"
+    ],
+    "locator": "arXiv:2612.02794v1, §8, Problem 8.2, printed and PDF p. 19, h = 4 case. See (1.1) and §2.2 for the graph and its distances.",
+    "path": "README.md",
+    "prior_credit": "Dionatan R. Schmidt and Fernando C. Tura posed Problem 8.2. Their four-level search with entries at most 5 was inconclusive. The TrureTuring contributors establish the complete 76-row four-level classification and its upward-closure equivalence in the cited fixed Lean declaration, using a checked 46-box cover of the complement.",
+    "revision": "60337551834795b8c8ada3ba7cadd39f8ad6b44c",
+    "sha256": "8dca638e0f4d6bc13b90ec927e27be03fd6fdccb28cf8e99ad7e8171ebf0a995"
+  },
+  "source_digest": "8dca638e0f4d6bc13b90ec927e27be03fd6fdccb28cf8e99ad7e8171ebf0a995",
+  "sources": {
+    "README.md": {
+      "sha256": "8dca638e0f4d6bc13b90ec927e27be03fd6fdccb28cf8e99ad7e8171ebf0a995"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Spectrum\nimport Mathlib.Combinatorics.SimpleGraph.Metric\n\n/- The graph, eigenvalue count and list of signatures follow TrureTuring (Apache-2.0),\n   SchmidtTuraProblem82.lean and SchmidtTuraProblem84.lean at\n   6a8f937d37846efcc7c664305f7b5038f5239c57. -/\n\n/-- The four-level threshold graph from the alternating zero and one runs. -/\ndef SchmidtTuraFourLevels.signatureGraph (x : Fin 8 → ℕ) :\n    SimpleGraph (Σ i : Fin 8, Fin (x i)) where\n  Adj u v := u ≠ v ∧ (max u.1 v.1).val % 2 = 1\n  symm := ⟨fun _ _ h => ⟨h.1.symm, by simpa only [max_comm] using h.2⟩⟩\n  loopless := ⟨fun _ h => h.1 rfl⟩\n\n/-- The real matrix of shortest-path distances. -/\nnoncomputable def SchmidtTuraFourLevels.distanceMatrix (x : Fin 8 → ℕ) :\n    Matrix (Σ i : Fin 8, Fin (x i)) (Σ i : Fin 8, Fin (x i)) ℝ :=\n  fun u v => (signatureGraph x).dist u v\n\ntheorem SchmidtTuraFourLevels.distanceMatrix_hermitian (x : Fin 8 → ℕ) :\n    (distanceMatrix x).IsHermitian := by\n  ext u v\n  simp only [Matrix.conjTranspose_apply, star_trivial, distanceMatrix]\n  exact congrArg (fun n : ℕ => (n : ℝ)) SimpleGraph.dist_comm\n\n/-- Strictly positive eigenvalues of the distance matrix, counted with multiplicity. -/\nnoncomputable def SchmidtTuraFourLevels.positiveCount (x : Fin 8 → ℕ) : ℕ :=\n  (Finset.univ.filter (fun i => 0 < (distanceMatrix_hermitian x).eigenvalues i)).card\n\n/-- Positive signatures whose distance matrix has at least two positive eigenvalues. -/\ndef SchmidtTuraFourLevels.Qualifies (x : Fin 8 → ℕ) : Prop :=\n  (∀ i, 0 < x i) ∧ 2 ≤ positiveCount x\n\n/-- The candidate rows in creation order `t₁, s₁, t₂, s₂, t₃, s₃, t₄, s₄`. -/\ndef SchmidtTuraFourLevels.rows : List (List ℕ) :=\n  [\n    [1, 1, 1, 1, 1, 1, 1, 3],\n    [1, 1, 1, 1, 1, 2, 1, 2],\n    [1, 1, 1, 1, 1, 2, 2, 1],\n    [1, 1, 1, 1, 1, 3, 1, 1],\n    [1, 1, 1, 1, 2, 1, 1, 2],\n    [1, 1, 1, 1, 2, 1, 11, 1],\n    [1, 1, 1, 1, 2, 2, 1, 1],\n    [1, 1, 1, 1, 3, 1, 3, 1],\n    [1, 1, 1, 1, 4, 1, 2, 1],\n    [1, 1, 1, 1, 6, 1, 1, 1],\n    [1, 1, 1, 2, 2, 1, 9, 1],\n    [1, 1, 1, 3, 1, 2, 1, 1],\n    [1, 1, 1, 3, 2, 1, 7, 1],\n    [1, 1, 1, 4, 2, 1, 5, 1],\n    [1, 1, 1, 5, 1, 1, 1, 2],\n    [1, 1, 1, 5, 1, 1, 5, 1],\n    [1, 1, 1, 5, 2, 1, 3, 1],\n    [1, 1, 1, 5, 3, 1, 2, 1],\n    [1, 1, 1, 5, 5, 1, 1, 1],\n    [1, 1, 1, 6, 1, 1, 1, 1],\n    [1, 1, 2, 1, 1, 1, 1, 2],\n    [1, 1, 2, 1, 1, 1, 2, 1],\n    [1, 1, 2, 1, 1, 2, 1, 1],\n    [1, 1, 2, 1, 3, 1, 1, 1],\n    [1, 1, 2, 2, 1, 1, 1, 1],\n    [1, 1, 3, 1, 1, 1, 1, 1],\n    [1, 2, 1, 1, 1, 2, 1, 1],\n    [1, 2, 1, 1, 2, 1, 7, 1],\n    [1, 2, 1, 2, 2, 1, 5, 1],\n    [1, 2, 1, 3, 1, 1, 1, 2],\n    [1, 2, 1, 3, 1, 1, 5, 1],\n    [1, 2, 1, 3, 2, 1, 3, 1],\n    [1, 2, 1, 3, 3, 1, 2, 1],\n    [1, 2, 1, 3, 5, 1, 1, 1],\n    [1, 2, 1, 4, 1, 1, 1, 1],\n    [1, 2, 2, 1, 1, 1, 1, 1],\n    [1, 3, 1, 1, 2, 1, 5, 1],\n    [1, 3, 1, 2, 1, 1, 1, 2],\n    [1, 3, 1, 2, 1, 1, 9, 1],\n    [1, 3, 1, 2, 2, 1, 3, 1],\n    [1, 3, 1, 2, 3, 1, 2, 1],\n    [1, 3, 1, 2, 5, 1, 1, 1],\n    [1, 3, 1, 3, 1, 1, 1, 1],\n    [1, 4, 1, 2, 1, 1, 5, 1],\n    [1, 5, 1, 1, 1, 1, 1, 2],\n    [1, 5, 1, 1, 1, 1, 37, 1],\n    [1, 5, 1, 1, 2, 1, 4, 1],\n    [1, 5, 1, 1, 3, 1, 2, 1],\n    [1, 5, 1, 1, 5, 1, 1, 1],\n    [1, 5, 1, 2, 1, 1, 3, 1],\n    [1, 5, 1, 2, 2, 1, 2, 1],\n    [1, 5, 1, 2, 4, 1, 1, 1],\n    [1, 6, 1, 1, 1, 1, 21, 1],\n    [1, 7, 1, 1, 1, 1, 15, 1],\n    [1, 7, 1, 2, 1, 1, 2, 1],\n    [1, 7, 1, 2, 3, 1, 1, 1],\n    [1, 8, 1, 1, 1, 1, 13, 1],\n    [1, 9, 1, 1, 1, 1, 11, 1],\n    [1, 9, 1, 1, 2, 1, 3, 1],\n    [1, 9, 1, 2, 2, 1, 1, 1],\n    [1, 10, 1, 1, 1, 1, 10, 1],\n    [1, 11, 1, 1, 1, 1, 9, 1],\n    [1, 11, 1, 2, 1, 1, 1, 1],\n    [1, 13, 1, 1, 1, 1, 8, 1],\n    [1, 15, 1, 1, 1, 1, 7, 1],\n    [1, 21, 1, 1, 1, 1, 6, 1],\n    [1, 37, 1, 1, 1, 1, 5, 1],\n    [2, 1, 1, 1, 1, 1, 1, 2],\n    [2, 1, 1, 1, 1, 1, 5, 1],\n    [2, 1, 1, 1, 1, 2, 1, 1],\n    [2, 1, 1, 1, 2, 1, 3, 1],\n    [2, 1, 1, 1, 3, 1, 2, 1],\n    [2, 1, 1, 1, 5, 1, 1, 1],\n    [2, 1, 1, 2, 1, 1, 1, 1],\n    [2, 1, 2, 1, 1, 1, 1, 1],\n    [3, 1, 1, 1, 1, 1, 1, 1]\n  ]\n\n/-- Interpret each eight-element row as a signature indexed by its creation runs. -/\ndef SchmidtTuraFourLevels.minima : List (Fin 8 → ℕ) :=\n  rows.map (fun row i => row[i.val]?.getD 0)\n\n/-- Schmidt–Tura, Problem 8.2, four levels. -/\ndef wishpool_target_prop : Prop :=\n  SchmidtTuraFourLevels.minima.length = 76 ∧\n  (∀ x : Fin 8 → ℕ,\n    Minimal SchmidtTuraFourLevels.Qualifies x ↔ x ∈ SchmidtTuraFourLevels.minima) ∧\n  (∀ x : Fin 8 → ℕ, (∀ i, 0 < x i) →\n    (2 ≤ SchmidtTuraFourLevels.positiveCount x ↔\n      ∃ row ∈ SchmidtTuraFourLevels.minima, row ≤ x))\n",
+    "state": "preparing",
+    "target_digest": "865ef0d52c4d3210f5535af87f3c2fdde62068ae84d412ac724ab12adc05ac96"
+  },
+  "target_id": "proposition"
+}
